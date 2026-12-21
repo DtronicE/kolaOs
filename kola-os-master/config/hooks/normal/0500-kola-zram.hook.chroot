@@ -1,0 +1,26 @@
+#!/bin/sh
+# Kola OS: compressed-RAM swap.
+#
+# There is no disk to swap to, so on a 1 GB machine the browser either fits or
+# the kernel thrashes. zram swap compresses cold pages inside RAM (typically
+# 2-3x for browser memory), which buys headroom without any storage. kola-guard
+# (rust/kola-guard) reads this swap's fill level to decide when memory is
+# truly exhausted.
+set -eu
+
+install -d /etc/systemd
+cat > /etc/systemd/zram-generator.conf <<'EOF2'
+[zram0]
+zram-size = min(ram / 2, 2048)
+compression-algorithm = zstd
+swap-priority = 100
+EOF2
+
+# zram is cheap, prefer it over dropping page cache; no read-ahead clustering
+# (that is only useful for spinning disks).
+cat > /etc/sysctl.d/99-kola.conf <<'EOF2'
+vm.swappiness = 100
+vm.page-cluster = 0
+EOF2
+
+exit 0

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Kola OS: default folder for student work. kola-save protects ~/Documents.
+set -eu
+
+mkdir -p /etc/skel/Documents
+
+exit 0

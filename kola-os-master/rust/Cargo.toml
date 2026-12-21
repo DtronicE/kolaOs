@@ -1,0 +1,16 @@
+# Kola OS Rust components.
+#
+# Rules (see docs/RUST.md):
+#   * std only: no external crates. The ISO build runs offline-capable inside a
+#     Debian 12 chroot whose cargo is 1.63, so code must compile on rustc 1.63.
+#   * no workspace inheritance ([workspace.package] needs cargo >= 1.64).
+[workspace]
+members = ["kola-common", "kola-guard", "kola-save", "kola-inventory"]
+resolver = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

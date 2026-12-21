@@ -1,0 +1,22 @@
+#!/bin/sh
+# Openbox session autostart (system-wide, inherited by the live user).
+
+# Panel: taskbar + systray (nm-applet, volumeicon) + RAM meter
+tint2 &
+
+# Wi-Fi tray: scan / connect
+nm-applet --sm-disable &
+
+# Volume tray
+volumeicon &
+
+# Removable media handling for PCManFM
+udisksctl monitor >/dev/null 2>&1 &
+
+# Notification daemon (shows kola-guard / kola-save messages)
+dunst &
+
+# Rust components (rust/). Wrapped in a loop so a crash never leaves a student
+# without protection; the 5 s pause prevents a tight restart loop.
+( while :; do kola-guard run; sleep 5; done ) >/dev/null 2>&1 &
+( while :; do kola-save watch; sleep 5; done ) >/dev/null 2>&1 &

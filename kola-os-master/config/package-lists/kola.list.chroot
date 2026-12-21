@@ -1,0 +1,75 @@
+# Kola OS v0.1 - chroot package set
+# Recommends are disabled globally: every runtime dependency must be explicit.
+
+# --- X server
+xserver-xorg
+xserver-xorg-legacy
+xinit
+# Recommends of xserver-xorg that --apt-recommends false would drop:
+# without an input driver X starts with no keyboard/mouse, and the
+# "safe graphics" (nomodeset) GRUB entry needs a framebuffer driver.
+xserver-xorg-input-libinput
+xserver-xorg-video-fbdev
+
+# --- session
+openbox
+lightdm
+lightdm-gtk-greeter
+
+# --- panel / tray (systray host for nm-applet + volumeicon)
+tint2
+
+# --- user applications (strict limit)
+lxterminal
+pcmanfm
+geany
+epiphany-browser
+lxtask
+
+# --- networking (Wi-Fi scanning + connect from tray)
+network-manager
+network-manager-gnome
+wpasupplicant
+# regulatory database: without it the kernel falls back to the restrictive
+# world domain (fewer 5 GHz channels)
+wireless-regdb
+
+# --- audio: ALSA only, no sound server (no PulseAudio/PipeWire daemon)
+alsa-utils
+volumeicon-alsa
+alsa-ucm-conf
+gstreamer1.0-alsa
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+
+# --- removable media (schools save work to USB)
+udisks2
+gvfs
+# udisks2 lets the desktop user mount sticks only for an *active local*
+# session: that needs logind (libpam-systemd) plus polkit and a user bus.
+libpam-systemd
+dbus-user-session
+dbus-x11
+policykit-1
+
+# --- Kola Rust tools (rust/): notifications, PCI names, compressed-RAM swap
+dunst
+libnotify-bin
+pci.ids
+systemd-zram-generator
+
+# --- icons (tint2 launchers and PCManFM render blank without a theme)
+adwaita-icon-theme
+
+# --- fonts, locale, clock
+fonts-dejavu-core
+fonts-liberation
+locales
+tzdata
+systemd-timesyncd
+console-setup
+keyboard-configuration
+
+# --- base utilities
+sudo
+ca-certificates
